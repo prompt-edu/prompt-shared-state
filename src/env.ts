@@ -18,7 +18,6 @@ type EnvType = {
   SELF_TEAM_ALLOCATION_HOST: string
   TEMPLATE_HOST: string
   CERTIFICATE_HOST: string
-  SENTRY_DSN_CLIENT: string
 }
 
 declare global {
@@ -46,7 +45,6 @@ const requiredKeys: (keyof EnvType)[] = [
   'SELF_TEAM_ALLOCATION_HOST',
   'TEMPLATE_HOST',
   'CERTIFICATE_HOST',
-  'SENTRY_DSN_CLIENT',
 ]
 
 function isEnvironment(value: unknown): value is Environment {
@@ -86,7 +84,6 @@ function normalizeEnv(envInput: Partial<EnvType>): EnvType {
     SELF_TEAM_ALLOCATION_HOST: normalizeString(envInput.SELF_TEAM_ALLOCATION_HOST),
     TEMPLATE_HOST: normalizeString(envInput.TEMPLATE_HOST),
     CERTIFICATE_HOST: normalizeString(envInput.CERTIFICATE_HOST),
-    SENTRY_DSN_CLIENT: normalizeString(envInput.SENTRY_DSN_CLIENT),
   }
 
   for (const key of requiredKeys) {
