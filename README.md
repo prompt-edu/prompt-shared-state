@@ -37,7 +37,9 @@ function MyComponent() {
 
   return (
     <div>
-      <p>Logged in as: {user?.firstName} {user?.lastName}</p>
+      <p>
+        Logged in as: {user?.firstName} {user?.lastName}
+      </p>
       <button onClick={() => logout()}>Log out</button>
     </div>
   )
@@ -46,16 +48,16 @@ function MyComponent() {
 
 **State & Actions:**
 
-| Name | Type | Description |
-|---|---|---|
-| `user` | `User \| undefined` | The currently authenticated user |
-| `permissions` | `string[]` | List of permission strings for the current user |
-| `setUser(user)` | `(user: User) => void` | Set the authenticated user |
-| `clearUser()` | `() => void` | Clear the current user |
-| `setPermissions(permissions)` | `(permissions: string[]) => void` | Set user permissions |
-| `clearPermissions()` | `() => void` | Clear all permissions |
-| `logout(redirectUri?)` | `(redirectUri?: string) => void` | Log out and optionally redirect |
-| `setLogoutFunction(fn)` | `(logoutFunction: (redirectUri?: string) => void) => void` | Register the logout handler |
+| Name                          | Type                                                       | Description                                     |
+| ----------------------------- | ---------------------------------------------------------- | ----------------------------------------------- |
+| `user`                        | `User \| undefined`                                        | The currently authenticated user                |
+| `permissions`                 | `string[]`                                                 | List of permission strings for the current user |
+| `setUser(user)`               | `(user: User) => void`                                     | Set the authenticated user                      |
+| `clearUser()`                 | `() => void`                                               | Clear the current user                          |
+| `setPermissions(permissions)` | `(permissions: string[]) => void`                          | Set user permissions                            |
+| `clearPermissions()`          | `() => void`                                               | Clear all permissions                           |
+| `logout(redirectUri?)`        | `(redirectUri?: string) => void`                           | Log out and optionally redirect                 |
+| `setLogoutFunction(fn)`       | `(logoutFunction: (redirectUri?: string) => void) => void` | Register the logout handler                     |
 
 ---
 
@@ -86,17 +88,17 @@ function CourseSelector() {
 
 **State & Actions:**
 
-| Name | Type | Description |
-|---|---|---|
-| `courses` | `Course[]` | All available courses |
-| `ownCourseIDs` | `string[]` | IDs of courses the user is enrolled in |
-| `setCourses(courses)` | `(courses: Course[]) => void` | Set the full course list |
-| `setOwnCourseIDs(ids)` | `(ids: string[]) => void` | Set IDs of the user's own courses |
-| `getSelectedCourseID()` | `() => string \| null` | Get the currently selected course ID |
-| `setSelectedCourseID(id)` | `(id: string) => void` | Select a course (persisted to localStorage) |
-| `removeSelectedCourseID()` | `() => void` | Clear the selected course |
-| `isStudentOfCourse(id)` | `(id: string) => boolean` | Check if the user is a student in a course |
-| `updateCourse(id, patch)` | `(id: string, patch: Partial<Course>) => void` | Partially update a course |
+| Name                       | Type                                           | Description                                 |
+| -------------------------- | ---------------------------------------------- | ------------------------------------------- |
+| `courses`                  | `Course[]`                                     | All available courses                       |
+| `ownCourseIDs`             | `string[]`                                     | IDs of courses the user is enrolled in      |
+| `setCourses(courses)`      | `(courses: Course[]) => void`                  | Set the full course list                    |
+| `setOwnCourseIDs(ids)`     | `(ids: string[]) => void`                      | Set IDs of the user's own courses           |
+| `getSelectedCourseID()`    | `() => string \| null`                         | Get the currently selected course ID        |
+| `setSelectedCourseID(id)`  | `(id: string) => void`                         | Select a course (persisted to localStorage) |
+| `removeSelectedCourseID()` | `() => void`                                   | Clear the selected course                   |
+| `isStudentOfCourse(id)`    | `(id: string) => boolean`                      | Check if the user is a student in a course  |
+| `updateCourse(id, patch)`  | `(id: string, patch: Partial<Course>) => void` | Partially update a course                   |
 
 ---
 
@@ -118,30 +120,34 @@ import {
 
 ### Available Interfaces
 
-| Category | Key Exports | Description |
-|---|---|---|
-| **Course** | `Course`, `UpdateCourse`, `CourseType` | Course data and operations |
-| **Course Phase** | `CoursePhaseWithMetaData`, `CoursePhaseWithType`, `CreateCoursePhase`, `UpdateCoursePhase` | Course phase data and operations |
-| **Course Phase Type** | `CoursePhaseType`, `CoursePhaseTypeMetaDataItem` | Phase type metadata |
-| **Course Phase Participation** | `CoursePhaseParticipationWithStudent`, `CoursePhaseParticipationsWithResolution`, `UpdateCoursePhaseParticipation`, `UpdateCoursePhaseParticipationStatus` | Student participation in phases |
-| **Student** | `Student`, `Gender`, `StudyDegree` | Student profile data |
-| **User** | `User` | Authenticated user data |
-| **Person** | `Person` | Base person interface |
-| **Roles** | `Role`, `getPermissionString` | Role enum and permission utilities |
-| **Assessment** | `ScoreLevel`, `mapScoreLevelToNumber`, `mapNumberToScoreLevel` | Assessment score levels and mapping |
-| **Mailing** | `CourseMailingSettings`, `CoursePhaseMailingConfigData`, `MailingReport`, `SendStatusMail` | Email configuration and reporting |
-| **Application** | `ExportedApplicationAnswer` | Application submission data |
-| **Team** | `Team` | Team definitions |
+| Category                       | Key Exports                                                                                                                                                | Description                         |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| **Course**                     | `Course`, `UpdateCourse`, `CourseType`                                                                                                                     | Course data and operations          |
+| **Course Phase**               | `CoursePhaseWithMetaData`, `CoursePhaseWithType`, `CreateCoursePhase`, `UpdateCoursePhase`                                                                 | Course phase data and operations    |
+| **Course Phase Type**          | `CoursePhaseType`, `CoursePhaseTypeMetaDataItem`                                                                                                           | Phase type metadata                 |
+| **Course Phase Participation** | `CoursePhaseParticipationWithStudent`, `CoursePhaseParticipationsWithResolution`, `UpdateCoursePhaseParticipation`, `UpdateCoursePhaseParticipationStatus` | Student participation in phases     |
+| **Student**                    | `Student`, `Gender`, `StudyDegree`                                                                                                                         | Student profile data                |
+| **User**                       | `User`                                                                                                                                                     | Authenticated user data             |
+| **Person**                     | `Person`                                                                                                                                                   | Base person interface               |
+| **Roles**                      | `Role`, `getPermissionString`                                                                                                                              | Role enum and permission utilities  |
+| **Assessment**                 | `ScoreLevel`, `mapScoreLevelToNumber`, `mapNumberToScoreLevel`                                                                                             | Assessment score levels and mapping |
+| **Mailing**                    | `CourseMailingSettings`, `CoursePhaseMailingConfigData`, `MailingReport`, `SendStatusMail`                                                                 | Email configuration and reporting   |
+| **Application**                | `ExportedApplicationAnswer`                                                                                                                                | Application submission data         |
+| **Team**                       | `Team`                                                                                                                                                     | Team definitions                    |
 
 ### Score Levels
 
 ```ts
-import { ScoreLevel, mapScoreLevelToNumber, mapNumberToScoreLevel } from '@tumaet/prompt-shared-state'
+import {
+  ScoreLevel,
+  mapScoreLevelToNumber,
+  mapNumberToScoreLevel,
+} from '@tumaet/prompt-shared-state'
 
 // Enum values: VeryGood, Good, Ok, Bad, VeryBad
 const level = ScoreLevel.Good
-const numeric = mapScoreLevelToNumber(ScoreLevel.Good)   // → number
-const back = mapNumberToScoreLevel(numeric)               // → ScoreLevel
+const numeric = mapScoreLevelToNumber(ScoreLevel.Good) // → number
+const back = mapNumberToScoreLevel(numeric) // → ScoreLevel
 ```
 
 ### Roles
@@ -189,14 +195,27 @@ This ensures there is only **one** instance of the shared state library at runti
 
 ## Contributing
 
-Contribute changes by opening a pull request in this repository. Once merged, create a GitHub Release for the version you want to publish.
+Contribute changes by opening a pull request in this repository.
 
 ### Versioning & Publishing
 
-Publishing is triggered by creating a **GitHub Release**. The steps are:
+Releases are automated with [semantic-release](https://semantic-release.gitbook.io/). There is no
+manual version bump or GitHub release to create.
 
-1. Update the version in `package.json` so it matches the intended release tag.
-2. Create a GitHub Release with the tag `v{version}` (for example, `v1.2.3`).
-3. The publish workflow validates the tag/version match, builds the package, and publishes it to npm.
+PR titles follow [Conventional Commits](https://www.conventionalcommits.org/), and the squash merge
+turns the title into the commit on `main`. After every merge to `main`, the release job reads the
+commits since the last tag and decides the next version:
+
+| Commit                                   | Release | Example                                         |
+| ---------------------------------------- | ------- | ----------------------------------------------- |
+| `fix:`, `perf:`                          | patch   | `fix(api): log failed requests`                 |
+| `feat:`                                  | minor   | `feat: add the question id to exported answers` |
+| `feat!:` or a `BREAKING CHANGE:` footer  | major   | `feat!: drop a deprecated store action`         |
+| `chore:`, `docs:`, `ci:`, `refactor:`, … | none    | `docs: explain the auth store`                  |
+
+When a release is due, the job publishes the package to npm, commits the new version in
+`package.json` back to `main`, tags it and creates a GitHub release with generated notes. The
+release and PR title workflows live in
+[prompt-edu/.github](https://github.com/prompt-edu/.github).
 
 This package is published independently from `@tumaet/prompt-ui-components`.
